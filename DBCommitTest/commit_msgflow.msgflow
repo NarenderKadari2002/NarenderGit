@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ComIbmCompute.msgnode="ComIbmCompute.msgnode" xmlns:ComIbmWSInput.msgnode="ComIbmWSInput.msgnode" xmlns:ComIbmWSReply.msgnode="ComIbmWSReply.msgnode" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:eflow="http://www.ibm.com/wbi/2005/eflow" xmlns:utility="http://www.ibm.com/wbi/2005/eflow_utility" nsURI="commit_msgflow.msgflow" nsPrefix="commit_msgflow.msgflow">
+  <eClassifiers xmi:type="eflow:FCMComposite" name="FCMComposite_1" nodeLayoutStyle="SQUARE">
+    <eSuperTypes href="http://www.ibm.com/wbi/2005/eflow#//FCMBlock"/>
+    <translation xmi:type="utility:TranslatableString" key="commit_msgflow" bundleName="commit_msgflow" pluginId="DBCommitTest"/>
+    <colorGraphic16 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/DBCommitTest/icons/full/obj16/commit_msgflow.gif"/>
+    <colorGraphic32 xmi:type="utility:GIFFileGraphic" resourceName="platform:/plugin/DBCommitTest/icons/full/obj30/commit_msgflow.gif"/>
+    <composition>
+      <nodes xmi:type="ComIbmCompute.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_1" location="342,130" dataSource="ACEVIEWER" connectDatasourceBeforeFlowStarts="true" transaction="commit" computeExpression="esql://routine/#commit_msgflow_Compute.Main" computeMode="all">
+        <translation xmi:type="utility:ConstantString" string="Compute"/>
+      </nodes>
+      <nodes xmi:type="ComIbmWSInput.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_2" location="74,133" URLSpecifier="/dbcommit" messageDomainProperty="JSON" validateTiming="immediate">
+        <translation xmi:type="utility:ConstantString" string="HTTP Input"/>
+      </nodes>
+      <nodes xmi:type="ComIbmWSReply.msgnode:FCMComposite_1" xmi:id="FCMComposite_1_3" location="608,132">
+        <translation xmi:type="utility:ConstantString" string="HTTP Reply"/>
+      </nodes>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_1" targetNode="FCMComposite_1_1" sourceNode="FCMComposite_1_2" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_2" targetNode="FCMComposite_1_3" sourceNode="FCMComposite_1_1" sourceTerminalName="OutTerminal.out" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_5" targetNode="FCMComposite_1_3" sourceNode="FCMComposite_1_2" sourceTerminalName="OutTerminal.failure" targetTerminalName="InTerminal.in"/>
+      <connections xmi:type="eflow:FCMConnection" xmi:id="FCMConnection_6" targetNode="FCMComposite_1_3" sourceNode="FCMComposite_1_2" sourceTerminalName="OutTerminal.catch" targetTerminalName="InTerminal.in"/>
+    </composition>
+    <propertyOrganizer/>
+    <stickyBoard>
+      <stickyNote location="168,254">
+        <body xmi:type="utility:ConstantString" string="Transaction Mode:&#xD;&#xA;Automatic: commit controls will be with msgflow data will be completed only when the flow completes the execution.&#xD;&#xA;Commit: Commit controls will be given to the node(Compute/DB node) whose mode set to Commit.&#xD;&#xA;Case 1:&#xD;&#xA;Transaction mode is Automatic and catch/failure terminals are connected.&#xD;&#xA;Flow completes successfully as the catch/failure terminals are connected and all requests will be inserted before the error request.&#xD;&#xA;If catch/failure terminals are not connected.Flow Terminates abruptly and all requests will be rolled back.&#xD;&#xA;Case 2:&#xD;&#xA;Transaction mode is Automatic and catch/failure terminals are connected and throw node is at end.&#xD;&#xA;Flow handles the error as the catch/failure terminals are connected but throw node again throws error so flow ends abruptly and all requests will be rolled back.&#xD;&#xA;Case 3:&#xD;&#xA;Transaction mode is Commit and Either catch/failure terminals are Wired or Unwired. IF explicitly written commit in esql for each request or create loop as the commit controls will be given to node all requests will be commited else rolled back.&#xD;&#xA;Case 4:&#xD;&#xA;If two compute nodes are there with mode commit and no error occured in 1st compute but occured in 2nd compute all the requests from 1st compute will be commited automatically without writing an explicit commit as node execution is completed and error occured in second node."/>
+      </stickyNote>
+    </stickyBoard>
+  </eClassifiers>
+</ecore:EPackage>
