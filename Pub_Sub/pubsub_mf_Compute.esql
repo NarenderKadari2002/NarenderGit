@@ -1,0 +1,9 @@
+
+
+CREATE COMPUTE MODULE pubsub_mf_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET OutputRoot.XMLNSC = InputRoot.XMLNSC;
+		Set OutputRoot.Properties.Topic = 'banking/test';
+	END;
+END MODULE;
