@@ -1,0 +1,10 @@
+
+
+CREATE COMPUTE MODULE correlidmap_Compute1
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET Environment.InputData = InputRoot.XMLNSC;
+		SET OutputRoot = InputRoot;
+		RETURN TRUE;
+	END;
+END MODULE;

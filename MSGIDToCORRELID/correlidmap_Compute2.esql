@@ -1,0 +1,10 @@
+
+
+CREATE COMPUTE MODULE correlidmap_Compute2
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET OutputRoot.XMLNSC.Employee.NAME = Environment.InputData.Employee.NAME;
+		SET OutputRoot.XMLNSC.Employee.ProjectDetails.Project[] = InputRoot.XMLNSC.Data.Project[];
+		RETURN TRUE;
+	END;
+END MODULE;
