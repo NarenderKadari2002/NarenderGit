@@ -1,0 +1,8 @@
+CREATE COMPUTE MODULE EchoServer_Compute1
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET OutputRoot.BLOB.BLOB = InputRoot.BLOB.BLOB;
+		SET OutputLocalEnvironment.Destination.TCPIP.Receive.Id = InputLocalEnvironment.WrittenDestination.TCPIP.Output.ConnectionDetails.Id;
+		RETURN TRUE;
+	END;
+END MODULE;

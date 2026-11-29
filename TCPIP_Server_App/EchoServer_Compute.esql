@@ -1,0 +1,19 @@
+CREATE COMPUTE MODULE EchoServer_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET OutputLocalEnvironment = InputLocalEnvironment;
+		SET OutputRoot.Properties = InputRoot.Properties;
+		
+		DECLARE inputText CHARACTER CAST(InputRoot.BLOB.BLOB AS CHARACTER CCSID 1208);
+		DECLARE OutText CHARACTER 'ACE Server Replies: ' || inputText;
+		
+		-- Convert reply to BLOB and append newline (0A) delimiter for TCPIP Client Receive
+		SET OutputRoot.BLOB.BLOB = CAST(OutText AS BLOB CCSID 1208) || CAST(X'0A' AS BLOB);
+		
+		-- Route reply back to the exact client socket ID
+		SET OutputLocalEnvironment.Destination.TCPIP.Output.Id = 
+			InputLocalEnvironment.TCPIP.Input.ConnectionDetails.Id;
+			
+		RETURN TRUE;
+	END;
+END MODULE;
