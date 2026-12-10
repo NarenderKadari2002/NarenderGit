@@ -1,0 +1,13 @@
+DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/wsdl/soap/';
+DECLARE ech NAMESPACE 'http://www.example.org/EchoBackend/';
+CREATE COMPUTE MODULE consumer_request_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		DECLARE inref REFERENCE TO InputRoot.XMLNSC.WsInput;
+		SET OutputRoot.Properties = InputRoot.Properties;
+		CREATE FIELD OutputRoot.SOAP.Body.ech:WsRequest;
+		DECLARE outref REFERENCE TO OutputRoot.SOAP.Body.ech:WsRequest;
+		SET outref.Input = inref.test;
+		RETURN TRUE;
+	END;
+END MODULE;

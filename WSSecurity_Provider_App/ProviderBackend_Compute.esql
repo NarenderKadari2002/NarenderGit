@@ -1,0 +1,13 @@
+DECLARE soapenv NAMESPACE 'http://schemas.xmlsoap.org/wsdl/soap/';
+DECLARE ns NAMESPACE 'http://www.example.org/EchoBackend/';
+CREATE COMPUTE MODULE ProviderBackend_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		SET OutputRoot.Properties= InputRoot.Properties;
+		DECLARE inref REFERENCE TO InputRoot.SOAP.Body.*:WsRequest.Input;
+		CREATE FIELD OutputRoot.SOAP.Body.ns:WsResponse;
+		DECLARE outRef REFERENCE TO OutputRoot.SOAP.Body.ns:WsResponse;
+		SET outRef.Output = 'Provider Secured Response: ' || COALESCE(inref, 'Empty');
+		RETURN TRUE;
+	END;
+END MODULE;
