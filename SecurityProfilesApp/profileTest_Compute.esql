@@ -1,0 +1,10 @@
+
+
+CREATE COMPUTE MODULE profileTest_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		
+		SET OutputRoot.JSON.Data.Result = 'You are an Authorised Client';
+		RETURN TRUE;
+	END;
+END MODULE;
