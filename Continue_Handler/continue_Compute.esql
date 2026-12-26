@@ -1,0 +1,39 @@
+
+
+CREATE COMPUTE MODULE continue_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+
+		DECLARE inref REFERENCE TO InputRoot.JSON.Data.Onboardingrequest;
+		DECLARE count,i INTEGER 1;
+		SET count = CARDINALITY(inref.Customer.Item[]);
+		DECLARE errState CHARACTER '';
+		DECLARE errCode INTEGER 0;
+		DECLARE errText CHARACTER '';
+		DECLARE sqlQuery CHARACTER;
+		WHILE i<=count DO
+			DECLARE CONTINUE HANDLER FOR SQLSTATE like '%'
+			BEGIN
+				SET errState = SQLSTATE;
+				SET errCode = SQLCODE;
+				SET errText = SQLERRORTEXT;
+			END;
+				PASSTHRU('INSERT INTO ft_customers (ACCOUNTNUMBER, CUSTOMERID, APPID, ALLOW_NEFT, ALLOW_RTGS, ALLOW_IMPS, ALLOW_UPI, IS24X7ALLOWED, CREATEDAT, UPDATEDAT)
+					 VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_DATE)',
+					CAST(inref.Customer.Item[i].ACCOUNTNUMBER AS CHARACTER),
+					CAST(inref.Customer.Item[i].CUSTOMERID AS CHARACTER),
+					CAST(inref.Customer.Item[i].APPID AS CHARACTER),
+					CAST(inref.Customer.Item[i].ALLOW_NEFT AS CHARACTER),
+					CAST(inref.Customer.Item[i].ALLOW_RTGS AS CHARACTER),
+					CAST(inref.Customer.Item[i].ALLOW_IMPS AS CHARACTER),
+					CAST(inref.Customer.Item[i].ALLOW_UPI AS CHARACTER),
+					CAST(inref.Customer.Item[i].IS24X7ALLOWED AS CHARACTER));
+					SET i=i+1;
+		END WHILE;
+		SET OutputRoot.JSON.Data.Result='Consumers have been onboarded successfully';
+		SET OutputRoot.JSON.Data.LastError.State = errState;
+		SET OutputRoot.JSON.Data.LastError.Code = errCode;
+		SET OutputRoot.JSON.Data.LastError.Text = errText;
+		RETURN TRUE;
+	END;
+END MODULE;
